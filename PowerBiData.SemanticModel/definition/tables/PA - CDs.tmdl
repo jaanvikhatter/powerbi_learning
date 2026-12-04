@@ -1,0 +1,126 @@
+table 'PA - CDs'
+	lineageTag: 7ad64c37-5f69-4569-a21d-ec81b08ee120
+
+	column #
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bb64908-e7fc-4996-9766-eb3f183ec767
+		summarizeBy: sum
+		sourceColumn: #
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filename
+		dataType: string
+		lineageTag: aeda9417-6d79-4f8d-b2fc-f4e5bbcd7b81
+		summarizeBy: none
+		sourceColumn: Filename
+
+		annotation SummarizationSetBy = Automatic
+
+	column Open
+		dataType: string
+		lineageTag: 221d4e34-65e3-4bba-b6f8-ef77348b22e0
+		summarizeBy: none
+		sourceColumn: Open
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'File extension'
+		dataType: string
+		lineageTag: 0c952d08-4ca0-4e15-99c9-dfeff3d6624e
+		summarizeBy: none
+		sourceColumn: File extension
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attributes
+		dataType: string
+		lineageTag: d11b25fa-66c6-4a39-9808-3de2ae26d09c
+		summarizeBy: none
+		sourceColumn: Attributes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Folder path'
+		dataType: string
+		lineageTag: 82e1c2d6-5c37-4840-9d99-61775d5a8639
+		summarizeBy: none
+		sourceColumn: Folder path
+
+		annotation SummarizationSetBy = Automatic
+
+	column Path
+		dataType: string
+		lineageTag: a3e78db8-f759-4ec9-9e7e-bab8ea097f0c
+		summarizeBy: none
+		sourceColumn: Path
+
+		annotation SummarizationSetBy = Automatic
+
+	column Size
+		dataType: int64
+		formatString: 0
+		lineageTag: ce1c8354-29f9-4085-afc9-6fcd22b27bc3
+		summarizeBy: sum
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indent
+		dataType: int64
+		formatString: 0
+		lineageTag: 794f83c0-8be6-4b01-930d-6c5675f9c851
+		summarizeBy: sum
+		sourceColumn: Indent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date created'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 82112ec6-408c-4ef2-8004-b19290d1baae
+		summarizeBy: none
+		sourceColumn: Date created
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date modified'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 890cf011-9f13-425a-862c-d5a905da11fd
+		summarizeBy: none
+		sourceColumn: Date modified
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date accessed'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e7ba63d4-3c96-4f7e-b0b2-3e8d7b130b37
+		summarizeBy: none
+		sourceColumn: Date accessed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Folder
+		dataType: string
+		lineageTag: ceece68a-1653-4845-a812-51c1a602a471
+		summarizeBy: none
+		sourceColumn: Folder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'PA - CDs' = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\jaanvikhatter\Downloads\Power+BI+Data.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "PA - CDs", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"#", Int64.Type}, {"Filename", type text}, {"Open", type text}, {"File extension", type text}, {"Attributes", type text}, {"Folder path", type text}, {"Path", type text}, {"Size", Int64.Type}, {"Indent", Int64.Type}, {"Date created", type datetime}, {"Date modified", type datetime}, {"Date accessed", type datetime}, {"Folder", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

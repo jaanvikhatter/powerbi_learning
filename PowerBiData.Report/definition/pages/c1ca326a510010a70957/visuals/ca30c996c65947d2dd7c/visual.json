@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ca30c996c65947d2dd7c",
+  "position": {
+    "x": 9.4504902903287817,
+    "y": 0,
+    "z": 0,
+    "height": 323.6792924437608,
+    "width": 404.00845991155546,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HPIAdmins"
+                    }
+                  },
+                  "Property": "RegionName"
+                }
+              },
+              "queryRef": "HPIAdmins.RegionName",
+              "nativeQueryRef": "RegionName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "HPIAdmins"
+                    }
+                  },
+                  "Property": "Total_sales"
+                }
+              },
+              "queryRef": "HPIAdmins.Total_sales",
+              "nativeQueryRef": "Total_sales"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "HPIAdmins"
+                        }
+                      },
+                      "Property": "SalesVolume"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(HPIAdmins.SalesVolume)",
+              "nativeQueryRef": "Sum of SalesVolume"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

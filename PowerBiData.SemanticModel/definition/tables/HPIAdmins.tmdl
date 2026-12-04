@@ -1,0 +1,163 @@
+table HPIAdmins
+	lineageTag: 5542b30a-28d5-4240-a522-1b07331d1a09
+
+	measure Total_sales = SUM(HPIAdmins[SalesVolume])
+		formatString: 0
+		lineageTag: 1667753e-fb10-4b8d-b592-a0ce7b125859
+
+	measure Average_Price = AVERAGE(HPIAdmins[AveragePrice])
+		formatString: #,0
+		lineageTag: 3f6c2a5e-8b1d-4e47-9a0c-5d2b7e91c4a8
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 25d3ee2f-e93e-4c1e-8b10-a2f09b834219
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RegionName
+		dataType: string
+		lineageTag: 23bac4b5-ae48-472e-bc13-f8a336006f8a
+		summarizeBy: none
+		sourceColumn: RegionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: d60f35ca-0187-4016-be59-ea3e863bdb03
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column AreaCode
+		dataType: string
+		lineageTag: 8d587281-b67c-4c50-bc38-bbdbe0e0db63
+		summarizeBy: none
+		sourceColumn: AreaCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AveragePrice
+		dataType: int64
+		formatString: 0
+		lineageTag: c25d039f-674f-4824-8443-64be48b7d470
+		summarizeBy: sum
+		sourceColumn: AveragePrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column 12m%Change
+		dataType: double
+		lineageTag: fa8b5d03-7b92-4664-abf4-5cd7668f287d
+		summarizeBy: sum
+		sourceColumn: 12m%Change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SalesVolume
+		dataType: int64
+		formatString: 0
+		lineageTag: 07db02c8-b5b9-4baf-aa70-21bfcb713e0b
+		summarizeBy: sum
+		sourceColumn: SalesVolume
+
+		annotation SummarizationSetBy = Automatic
+
+	column DetachedPrice
+		dataType: int64
+		formatString: 0
+		lineageTag: 632aa84f-179b-4b68-9713-85590060044f
+		summarizeBy: sum
+		sourceColumn: DetachedPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Detached12m%Change
+		dataType: double
+		lineageTag: 9b31d917-9d33-4c7d-9e0d-369dcb7f5ab3
+		summarizeBy: sum
+		sourceColumn: Detached12m%Change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SemiDetachedPrice
+		dataType: int64
+		formatString: 0
+		lineageTag: 0334aae8-a4ac-4240-b383-fa495cd6f832
+		summarizeBy: sum
+		sourceColumn: SemiDetachedPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemiDetached12m%Change
+		dataType: double
+		lineageTag: 795e536b-4af7-45ab-9e8a-8ced5cf4da52
+		summarizeBy: sum
+		sourceColumn: SemiDetached12m%Change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TerracedPrice
+		dataType: int64
+		formatString: 0
+		lineageTag: 86d3f79b-9006-4447-906d-d1416c0228c9
+		summarizeBy: sum
+		sourceColumn: TerracedPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Terraced12m%Change
+		dataType: double
+		lineageTag: ac8c8334-dd30-462c-9d05-c995b7622bb4
+		summarizeBy: sum
+		sourceColumn: Terraced12m%Change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FlatPrice
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f1ae368-5c3d-4932-9e7b-cb73cdce2235
+		summarizeBy: sum
+		sourceColumn: FlatPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column Flat12m%Change
+		dataType: double
+		lineageTag: 417b289a-7c0a-45f6-981e-97fb38078951
+		summarizeBy: sum
+		sourceColumn: Flat12m%Change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition HPIAdmins = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents("C:\Users\jaanvikhatter\Downloads\Power+BI+Data.xlsx"), null, true),
+				  #"Navigation 1" = Source{[Item = "HPIAdmins", Kind = "Sheet"]}[Data],
+				  #"Promoted headers" = Table.PromoteHeaders(#"Navigation 1", [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Date", type date}, {"RegionName", type text}, {"Area", type text}, {"AreaCode", type text}, {"AveragePrice", Int64.Type}, {"12m%Change", type number}, {"SalesVolume", Int64.Type}, {"DetachedPrice", Int64.Type}, {"Detached12m%Change", type number}, {"SemiDetachedPrice", Int64.Type}, {"SemiDetached12m%Change", type number}, {"TerracedPrice", Int64.Type}, {"Terraced12m%Change", type number}, {"FlatPrice", Int64.Type}, {"Flat12m%Change", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
